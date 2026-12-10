@@ -45,6 +45,9 @@ if (isset($_POST['psw-repeat']) && $_POST['psw-repeat'] !== '') {
 
 if (empty($errors)) {
     $pdo = new PDO ('pgsql:host=postgres_db;port=5432;dbname=mydb', 'user', 'pass');
+
+    $password = password_hash($password, PASSWORD_DEFAULT);
+
     $stmt = $pdo->prepare("INSERT INTO users (name, email, password) VALUES (:name, :email, :password)");
     $stmt->execute(['name' => $name, 'email' => $email, 'password' => $password]);
 
